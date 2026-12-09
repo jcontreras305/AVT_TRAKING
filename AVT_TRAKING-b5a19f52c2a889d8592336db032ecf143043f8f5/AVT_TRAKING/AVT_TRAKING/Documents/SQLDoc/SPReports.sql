@@ -3634,7 +3634,6 @@ CREATE proc [dbo].[sp_SCF_Rental_Details]
 @numberClient int
 as
 begin 
-
 select * from (
 	select sc.tag , 
 cl.companyName ,

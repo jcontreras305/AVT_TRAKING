@@ -685,7 +685,9 @@ Public Class ModificationValidationTable
                 If maxModID <> "1000" Or maxModID <> "" Then
                     For Each row1 As DataGridViewRow In tblProductSheet.Rows
                         If tag = row1.Cells("clmTagID").Value Then
-                            row1.Cells("clmTagID").Value = maxModID
+                            If Not row1.Cells("clmErrorP").Value.ToString.Contains("The Tag is not exits in the MODIFICATION Table") Then
+                                row1.Cells("clmErrorP").Value = row1.Cells("clmErrorP").Value + ",The Tag is not exits in the MODIFICATION Table"
+                            End If
                         End If
                     Next
                     Return True

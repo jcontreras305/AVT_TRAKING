@@ -3896,7 +3896,7 @@ ar.name as 'UNIT',
 CONVERT(NVARCHAR, sc.location) as 'Location',
 CONVERT(VARCHAR, md.modificationDate, 101) as 'Date UP',
 ISNULL(CONVERT(VARCHAR, ds.dismantleDate, 101),'') as 'Date Down',
-ISNULL((select sum(psc.quantity * pd.dailyRentalRate) from productScaffold as psc 
+ISNULL((select sum(psc.quantity * pd.dailyRentalRate) from productModification as psc 
 inner join product as pd on pd.idProduct = psc.idProduct
 where psc.tag = sc.tag and pd.name not like '%yo' ),0) as 'Product Amount',
 DATEDIFF(day,md.modificationDate, IIF(ds.dismantleDate is Null,@FinalDate,ds.dismantleDate)) as 'ACTIVEDAYS',

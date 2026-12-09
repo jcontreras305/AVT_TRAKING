@@ -632,7 +632,7 @@ Public Class scafoldTarking
                 End If
             Case "Mod"
                 If DialogResult.Yes = MessageBox.Show("The 'Modification Records' will be deleted. Would you like to continue?", "Important ", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) Then
-                    Dim filasMod As DataRow() = tblModification.Select("tag = '" + md.tag + "' , idMidificacion  '" + md.ModID + "',  idModAux = '" + md.ModAux + "' ")
+                    Dim filasMod As DataRow() = tblModification.Select("tag = '" + md.tag + "'and  idModification =  '" + md.ModID + "' and idModAux = '" + md.ModAux + "' ")
                     If filasMod.Count > 1 Then
                         Dim dr = MessageBox.Show("Important.", "There are " & filasMod.Count().ToString() & " duplicated modification ID , Do you want to delete just this Modification?", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation)
                         If dr = DialogResult.Yes Then

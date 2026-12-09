@@ -656,6 +656,7 @@ inner join workOrder as wo on wo.idAuxWO = tk.idAuxWO
 inner join projectOrder as po on po.idPO = wo.idPO and wo.jobNo = po.jobNo and wo.jobNo = po.jobNo
 inner join job as jb on jb.jobNo= po.jobNo and jb.jobNo = wc.jobNo
 where  tk.task = '" + idTask + "' and tk.idAuxWO = '" + idWO + "'", conn)
+            cmd.CommandTimeout = 240
             If cmd.ExecuteNonQuery Then
                 Dim da As New SqlDataAdapter(cmd)
                 Dim dt As New DataTable
@@ -999,7 +1000,7 @@ po.descriptionPO
 from clients as cl inner join job as jb  on jb.idClient = cl.idClient
 inner join projectOrder as po on po.jobNo = jb.jobNo
 inner join workOrder as wo on wo.idPO = po.idPO and wo.jobNo = po.jobNo
-inner join task as tk on tk.idAuxWO = wo.idAuxWO" + If(idClient <> "", "where cl.numberClient = " + idClient, ""), conn)
+inner join task as tk on tk.idAuxWO = wo.idAuxWO" + If(idClient <> "", " where cl.idClient like '" + idClient + "' or cl.numberClient like '" + idClient + "' ", ""), conn)
             If cmd.ExecuteNonQuery Then
                 tabla.Clear()
                 Dim da As New SqlDataAdapter(cmd)
@@ -1031,7 +1032,8 @@ from job as jb
 inner join projectOrder as po on po.jobNo = jb.jobNo
 inner join workOrder as wo on wo.idPO = po.idPO and wo.jobNo = po.jobNo
 inner join task as tk on tk.idAuxWO = wo.idAuxWO
-where jb.jobNo " + If(jobNumber = "", "> 0", "=" + jobNumber) + " order by wo.idWO asc", conn)
+where jb.jobNo " + If(jobNumber = "", "> 0", "=" + jobNumber), conn)
+            cmd1.CommandTimeout = 240
             If cmd1.ExecuteNonQuery Then
                 tabla.Clear()
                 Dim da As New SqlDataAdapter(cmd1)
@@ -1224,6 +1226,7 @@ inner join projectOrder as po on jb.jobNo = po.jobNo
 inner join workOrder as wo on po.idPO = wo.idPO and wo.jobNo = po.jobNo
 left join task as tk on tk.idAuxWO = wo.idAuxWO 
 where jb.jobNo = " + If(idJob = "", "0", idJob).ToString() + " order by wo.idWO asc", conn)
+            cmd.CommandTimeout = 240
             Dim lstDatosPO As New List(Of String)
             Dim reader As SqlDataReader = cmd.ExecuteReader()
             While reader.Read()
@@ -1464,7 +1467,7 @@ end  ", conn)
             Return False
         End Try
     End Function
-    Public Function updatePO(ByVal idPON As String, ByVal idPOV As String, ByVal idJobNum As String, ByVal idWO As String, ByVal idtask As String, Optional line As String = "", Optional wbs As String = "") As Boolean
+    Public Function updatePO(ByVal idPON As String, ByVal idPOV As String, ByVal idJobNum As String, ByVal idWO As String, ByVal idtask As String, Optional line As String = "", Optional wbs As String = "", Optional poDescription As String = "") As Boolean
         Dim tran As SqlTransaction
         Try
             conectar()
@@ -1472,17 +1475,19 @@ end  ", conn)
 begin
 	if (select COUNT(*) from task as tk inner join workOrder as wo on wo.idAuxWO = tk.idAuxWO 
 	where wo.idWO = '" + idWO + "' and tk.task = '" + idtask + "' and wo.idPO = " + idPON + " and wo.jobNo = " + idJobNum + ") = 0
-	begin --no existe el WO en el PO ya insertado 
+	begin --existe el PO pero no tiene insertado este workOrder, solo se actualiza el idPO del WorkOrder
+        --update projectOrder set idPO = " + idPON + " , Line = '" + line + "' , WBS = '" + wbs + "' , descriptionPO = '" + poDescription + "' where idPO = " + idPOV + " and jobNo = " + idJobNum + "
 		update workOrder set idPO = " + idPON + "  where idAuxWO =  (select top 1 wo.idAuxWO from workOrder as wo 
                                                                     inner join task as tk on tk.idAuxWO =wo.idAuxWO 
                                                                     inner join projectOrder as po on po.idPO = wo.idPO and wo.jobNo = po.jobNo and po.jobNo = wo.jobNo 
                                                                     inner join job as jb on jb.jobNo = po.jobNo 
                                                                     where wo.idWO = '" + idWO + "' and task = '" + idtask + "' and po.idPO = " + idPOV + " and jb.jobNo = " + idJobNum + ")
 	end 
+    
 end 
 else -- aqui no existe el po nuevo 
 begin 
-	insert into projectOrder values (" + idPON + "," + idJobNum + "," + If(line = "", "", "'" + line + "'") + "," + If(wbs = "", "''", "'" + wbs + "'") + ")
+	insert into projectOrder values (" + idPON + "," + idJobNum + "," + If(line = "", "", "'" + line + "'") + "," + If(wbs = "", "''", "'" + wbs + "'") + If(poDescription = "", ",''", ",'" + poDescription + "'") + ")
 	update workOrder set idPO = " + idPON + "  where idAuxWO =  (select top 1 wo.idAuxWO from workOrder as wo 
                                                                     inner join task as tk on tk.idAuxWO =wo.idAuxWO 
                                                                     inner join projectOrder as po on po.idPO = wo.idPO and wo.jobNo = po.jobNo and po.jobNo = wo.jobNo 

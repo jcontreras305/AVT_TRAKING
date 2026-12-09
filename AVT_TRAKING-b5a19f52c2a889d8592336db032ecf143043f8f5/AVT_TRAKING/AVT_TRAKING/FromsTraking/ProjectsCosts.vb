@@ -23,6 +23,12 @@ Public Class ProjectsCosts
 
     Private Sub ProjectsCosts_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         mtdOthers.llenarCmbExpCodes(cmbExpCode) 'lleno el combo de expCOde
+        'task = "07"
+        'idAuxWO = "a6c6c4d6-7046-4b2b-a228-1018b2438873"
+        'WorkOrder = "2320059491"
+        'JobNumber = "2628180001"
+        'idCliente = "79BE2DB5-7704-41EC-9AC9-E9510DA5E944"
+
         idsEmployessManager = mtdEmpleados.llenarCmbEmpleadosManager(cmbProjectManager) 'lleno el como de empleado Manger y car
         lblWorkOrder.Text = WorkOrder '
         txtWokOrder.Text = WorkOrder
@@ -504,7 +510,7 @@ Public Class ProjectsCosts
                 pjt.Taxes = lstDatosPO(22)
                 pjt.PODescription = lstDatosPO(23)
                 Dim tbl As New DataTable
-                mtdJobs.consultaJobs(tbl)
+                mtdJobs.consultaJobs(tbl, idCliente)
                 Dim arrayJob() As DataRow = tbl.Select("jobNo =" + pjt.jobNum.ToString)
                 'If arrayJob.Length > 0 Then
                 '    txtPostingProject.Text = arrayJob(0).ItemArray(1).ToString
@@ -764,13 +770,20 @@ Public Class ProjectsCosts
         Else
             If validarClientPO() Then
                 If pjt.idPO <> txtClientPO.Text Then
-                    If mtdJobs.updatePO(txtClientPO.Text, pjt.idPO, pjt.jobNum, pjt.idWorkOrder, pjt.idTask, pjt.Line, pjt.WBS) Then
-                        mtdJobs.consultaWO(JobNumber, tablasDeTareas)
-                        pjt.idPO = txtClientPO.Text
-                        FindPOVal()
+                    If MessageBox.Show("If you accept, a new Project Order will probably be created or this task will be redirected to another project. Are you sure you want to make the change?", "Important", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) Then
+                        If mtdJobs.updatePO(txtClientPO.Text, pjt.idPO, pjt.jobNum, pjt.idWorkOrder, pjt.idTask, pjt.Line, pjt.WBS, pjt.description) Then
+                            mtdJobs.consultaWO(JobNumber, tablasDeTareas)
+                            pjt.idPO = txtClientPO.Text
+                            FindPOVal()
+                        Else
+                            txtClientPO.Text = pjt.idPO
+                        End If
                     Else
                         txtClientPO.Text = pjt.idPO
+                        txtLine.Text = pjt.Line
+                        txtWBS.Text = pjt.WBS
                     End If
+
                 Else
                     txtClientPO.Text = pjt.idPO
                 End If

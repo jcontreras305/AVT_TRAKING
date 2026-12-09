@@ -667,6 +667,12 @@
       <DependentUpon>EquipmentDailyTimeSheet.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports TimeSheet\ExcelTimeSheetDescription.Designer.vb">
+      <DependentUpon>ExcelTimeSheetDescription.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports TimeSheet\ExcelTimeSheetDescription.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Reports TimeSheet\HoursPerWeek.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -1343,6 +1349,9 @@
     <EmbeddedResource Include="Reports TimeSheet\EquipmentDailyTimeSheet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EquipmentDailyTimeSheet.vb</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports TimeSheet\ExcelTimeSheetDescription.resx">
+      <DependentUpon>ExcelTimeSheetDescription.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports TimeSheet\HoursPerWeek.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

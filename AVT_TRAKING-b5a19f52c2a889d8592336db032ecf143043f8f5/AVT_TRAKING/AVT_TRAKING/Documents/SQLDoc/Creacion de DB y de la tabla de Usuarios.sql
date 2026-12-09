@@ -6332,3 +6332,72 @@ begin
 	end
 end
 go
+
+
+ALTER proc [dbo].[sp_SCF_Rental_Details]
+@startDate date,
+@FinalDate  date,
+@numberClient int
+as
+begin 
+	select distinct * 
+from(
+select 
+sc.tag,
+cl.companyName,
+convert(nvarchar, sc.location) as 'Location',
+sj.[description] , 
+CONCAT(wo.idWO,'-',tk.task) as 'PO/WONo',
+CONCAT(sci.[type],'- ',sci.[length],' x',sci.width,' x',sci.heigth,'- ',(sci.descks+sci.extraDeck),' Decks') as 'ScaffoldDescription',
+sc.reqComp as 'dateRequest',
+sc.contact as 'requestBy', 
+sc.buildDate as 'buildDate', 
+--DATEADD(DAY,isnull(jc.[days],0),sc.buildDate) as 'ContractEndDate',
+dis.dismantleDate as 'dismantleDate',
+dis.rentStopDate as 'rentStopDate',
+--isnull(jc.[days],0) as 'Contract days',
+DATEDIFF(DAY,sc.buildDate,ISNULL(dis.rentStopDate,GETDATE())) as 'ActivityDays',
+IIF(sc.tag is not null,'Build','Mod') as 'Task',
+
+IIF( ISNULL(dis.rentStopDate,GETDATE()) >= @startDate --and sc.buildDate <= @startDate 
+,
+	IIF( DATEADD(DAY,isnull(jc.[days],0),sc.buildDate) <= @FinalDate -- EL DIA FINAL DE RENTA GRATIS ES MENOR O IGUAL AL FINALDATE?
+	,-- SI ES MENOR O IGUAL POR LO TANTO SI HAY DIAS QUE COBRAR (ESTA DENTRO DEL RANGO)
+		IIF(DATEADD(DAY,isnull(jc.[days],0),sc.buildDate) > @startDate -- (PUNTO DE INICIO) EL DIA FINAL DE RENTA GRATIS ES MAYOR AL STARTDATE?
+		,--DIAFINAL DE RENTA GRATIS
+			IIF(ISNULL(dis.rentStopDate,GETDATE()) < @FinalDate -- EL DIA FINAL DE RENTA GRATIS ES MENOR QUE EL FINALDATE?
+			,DATEDIFF(DAY,DATEADD(DAY,isnull(jc.[days],0),DATEADD(DAY,-1,sc.buildDate)),ISNULL(dis.rentStopDate,GETDATE()))
+			,DATEDIFF(DAY,DATEADD(DAY,isnull(jc.[days],0),DATEADD(DAY,-1,sc.buildDate)),@FinalDate))
+		,--STARTDATE
+			IIF(ISNULL(dis.rentStopDate,GETDATE()) < @FinalDate, 
+				DATEDIFF(DAY,DATEADD(DAY,-1 ,@startDate),ISNULL(dis.rentStopDate,GETDATE())), 
+				DATEDIFF(DAY,DATEADD(DAY,-1 ,@startDate),@finalDate))
+		)	,-- NO ES MENOR O IGUAL POR ENDE NO HAY DIAS QUE COBAR (NO ESTA DENTRO DEL RANGO)
+	0),0)  AS 'DaysRent',
+--IIF(DATEADD(DAY,isnull(jc.[days],0),sc.buildDate)<@FinalDate,1,0) as 'ExedContractDate',
+(select COUNT(*) from productTotalScaffold where tag = sc.tag) AS 'QTY',
+pts.idProduct as 'idPrduct',
+--pts.quantity
+isnull( (select ps.quantity from productScaffold as ps where ps.idProduct = pts.idProduct and ps.tag = sc.tag ),0)
++
+isnull( (select SUM(pm.quantity) from productModification as pm inner join modification as md on md.idModAux = pm.idModAux where md.tag = sc.tag and pts.idProduct = pm.idProduct ),0)  as 'qtyPoduct',
+pd.name as 'productName',
+ISNULL(pdj.dailyRentJb,0) as 'dailyRent',
+(pts.quantity * ISNULL(pdj.dailyRentJb,0)) as 'Total'
+from scaffoldTraking as sc 
+left join areas as ar on ar.idArea = sc.idArea
+left join subJobs as sj on sj.idSubJob = sc.idSubJob
+left join jobCat as jc on jc.idJobCat = sc.idJobCat
+left join scaffoldInformation as sci on sci.tag = sc.tag
+left join dismantle as dis on dis.tag = sc.tag
+left join productTotalScaffold as pts on pts.tag = sc.tag
+inner join product as pd on pd.idProduct= pts.idProduct
+inner join task as tk on tk.idAux = sc.idAux
+inner join workOrder as wo on wo.idAuxWO = tk.idAuxWO
+inner join projectOrder as po on po.idPO = wo.idPO and po.jobNo = wo.jobNo
+inner join job as jb on jb.jobNo = po.jobNo 
+inner join clients as cl on cl.idClient = jb.idClient
+left join productJob as pdj on pdj .jobNo = jb.jobNo and pd.idProduct = pdj.idProduct
+where cl.numberClient = @numberClient
+) as T1 where T1.DaysRent > 0 
+end

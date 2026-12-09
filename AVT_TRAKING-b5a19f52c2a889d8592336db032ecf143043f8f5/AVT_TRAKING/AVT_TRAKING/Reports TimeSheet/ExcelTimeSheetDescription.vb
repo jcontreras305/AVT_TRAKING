@@ -1,0 +1,3 @@
+﻿Public Class ExcelTimeSheetDescription
+
+End Class
