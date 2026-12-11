@@ -23,11 +23,11 @@ Public Class ProjectsCosts
 
     Private Sub ProjectsCosts_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         mtdOthers.llenarCmbExpCodes(cmbExpCode) 'lleno el combo de expCOde
-        'task = "07"
-        'idAuxWO = "a6c6c4d6-7046-4b2b-a228-1018b2438873"
-        'WorkOrder = "2320059491"
-        'JobNumber = "2628180001"
-        'idCliente = "79BE2DB5-7704-41EC-9AC9-E9510DA5E944"
+        'task = "0050"
+        'idAuxWO = "237f4ac2-e635-4e22-9171-402d53ee8814"
+        'WorkOrder = "810009079"
+        'JobNumber = "2328180015"
+        'idCliente = "3EAAB95F-858A-4C0B-A234-AE2BE276E539"
 
         idsEmployessManager = mtdEmpleados.llenarCmbEmpleadosManager(cmbProjectManager) 'lleno el como de empleado Manger y car
         lblWorkOrder.Text = WorkOrder '
@@ -770,7 +770,7 @@ Public Class ProjectsCosts
         Else
             If validarClientPO() Then
                 If pjt.idPO <> txtClientPO.Text Then
-                    If MessageBox.Show("If you accept, a new Project Order will probably be created or this task will be redirected to another project. Are you sure you want to make the change?", "Important", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) Then
+                    If MessageBox.Show("If you accept, this Project Order will changue for all Work Order and Task linked. Are you sure you want to make the change?", "Important", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) Then
                         If mtdJobs.updatePO(txtClientPO.Text, pjt.idPO, pjt.jobNum, pjt.idWorkOrder, pjt.idTask, pjt.Line, pjt.WBS, pjt.description) Then
                             mtdJobs.consultaWO(JobNumber, tablasDeTareas)
                             pjt.idPO = txtClientPO.Text

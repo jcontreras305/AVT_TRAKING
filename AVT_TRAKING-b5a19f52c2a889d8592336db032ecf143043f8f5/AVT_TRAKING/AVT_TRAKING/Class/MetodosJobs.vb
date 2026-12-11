@@ -1487,12 +1487,10 @@ begin
 end 
 else -- aqui no existe el po nuevo 
 begin 
-	insert into projectOrder values (" + idPON + "," + idJobNum + "," + If(line = "", "", "'" + line + "'") + "," + If(wbs = "", "''", "'" + wbs + "'") + If(poDescription = "", ",''", ",'" + poDescription + "'") + ")
-	update workOrder set idPO = " + idPON + "  where idAuxWO =  (select top 1 wo.idAuxWO from workOrder as wo 
-                                                                    inner join task as tk on tk.idAuxWO =wo.idAuxWO 
-                                                                    inner join projectOrder as po on po.idPO = wo.idPO and wo.jobNo = po.jobNo and po.jobNo = wo.jobNo 
-                                                                    inner join job as jb on jb.jobNo = po.jobNo 
-                                                                    where wo.idWO = '" + idWO + "' and task = '" + idtask + "' and po.idPO = " + idPOV + " and jb.jobNo = " + idJobNum + ")
+
+    update projectOrder set idPO = " + idPON + " , Line = " + If(line = "", "", "'" + line + "'") + ",WBS = " + If(wbs = "", "''", "'" + wbs + "'") + ", descriptionPO = " + If(poDescription = "", "''", "'" + poDescription + "'") + " where idPO= " + idPOV + " and jobNo = " + idJobNum + "
+	--insert into projectOrder values (" + idPON + "," + idJobNum + "," + If(line = "", "", "'" + line + "'") + "," + If(wbs = "", "''", "'" + wbs + "'") + If(poDescription = "", ",''", ",'" + poDescription + "'") + ")
+	update workOrder set idPO = " + idPON + "  where idPO = " + idPOV + " and jobNo = " + idJobNum + "
 end", conn)
             ' Dim cmd2 As New SqlCommand("update wo set wo.idPO = " + idPON + " from workOrder as wo inner join projectOrder as po on wo.idPO = po.idPO where po.jobNo = " + idJobNum + " and po.idPO = " + idPON, conn)
 
