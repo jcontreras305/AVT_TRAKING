@@ -66,6 +66,7 @@ Partial Class ReportsMenu
         Me.Button16 = New System.Windows.Forms.Button()
         Me.Button17 = New System.Windows.Forms.Button()
         Me.Panel1 = New System.Windows.Forms.Panel()
+        Me.Button40 = New System.Windows.Forms.Button()
         Me.Button38 = New System.Windows.Forms.Button()
         Me.Button19 = New System.Windows.Forms.Button()
         Me.Button12 = New System.Windows.Forms.Button()
@@ -77,7 +78,7 @@ Partial Class ReportsMenu
         Me.Button7 = New System.Windows.Forms.Button()
         Me.Button6 = New System.Windows.Forms.Button()
         Me.Button5 = New System.Windows.Forms.Button()
-        Me.Button40 = New System.Windows.Forms.Button()
+        Me.Button41 = New System.Windows.Forms.Button()
         Me.TitleBar.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.btnRestore, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -177,6 +178,7 @@ Partial Class ReportsMenu
         '
         Me.Panel2.AutoScroll = True
         Me.Panel2.BackColor = System.Drawing.Color.FromArgb(CType(CType(30, Byte), Integer), CType(CType(38, Byte), Integer), CType(CType(90, Byte), Integer))
+        Me.Panel2.Controls.Add(Me.Button41)
         Me.Panel2.Controls.Add(Me.Button25)
         Me.Panel2.Controls.Add(Me.Button24)
         Me.Panel2.Controls.Add(Me.Button23)
@@ -208,7 +210,7 @@ Partial Class ReportsMenu
         Me.Button25.Location = New System.Drawing.Point(0, 620)
         Me.Button25.Margin = New System.Windows.Forms.Padding(4)
         Me.Button25.Name = "Button25"
-        Me.Button25.Size = New System.Drawing.Size(275, 62)
+        Me.Button25.Size = New System.Drawing.Size(254, 62)
         Me.Button25.TabIndex = 10
         Me.Button25.Text = "Material Details"
         Me.Button25.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -228,7 +230,7 @@ Partial Class ReportsMenu
         Me.Button24.Location = New System.Drawing.Point(0, 558)
         Me.Button24.Margin = New System.Windows.Forms.Padding(4)
         Me.Button24.Name = "Button24"
-        Me.Button24.Size = New System.Drawing.Size(275, 62)
+        Me.Button24.Size = New System.Drawing.Size(254, 62)
         Me.Button24.TabIndex = 9
         Me.Button24.Text = "Mhrs By Date Range"
         Me.Button24.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -248,7 +250,7 @@ Partial Class ReportsMenu
         Me.Button23.Location = New System.Drawing.Point(0, 496)
         Me.Button23.Margin = New System.Windows.Forms.Padding(4)
         Me.Button23.Name = "Button23"
-        Me.Button23.Size = New System.Drawing.Size(275, 62)
+        Me.Button23.Size = New System.Drawing.Size(254, 62)
         Me.Button23.TabIndex = 8
         Me.Button23.Text = "Under Fourty"
         Me.Button23.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -268,7 +270,7 @@ Partial Class ReportsMenu
         Me.Button21.Location = New System.Drawing.Point(0, 434)
         Me.Button21.Margin = New System.Windows.Forms.Padding(4)
         Me.Button21.Name = "Button21"
-        Me.Button21.Size = New System.Drawing.Size(275, 62)
+        Me.Button21.Size = New System.Drawing.Size(254, 62)
         Me.Button21.TabIndex = 7
         Me.Button21.Text = "Daily Equipment Time Sheet"
         Me.Button21.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -288,7 +290,7 @@ Partial Class ReportsMenu
         Me.Button2.Location = New System.Drawing.Point(0, 372)
         Me.Button2.Margin = New System.Windows.Forms.Padding(4)
         Me.Button2.Name = "Button2"
-        Me.Button2.Size = New System.Drawing.Size(275, 62)
+        Me.Button2.Size = New System.Drawing.Size(254, 62)
         Me.Button2.TabIndex = 6
         Me.Button2.Text = "Time Sheets PO"
         Me.Button2.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -308,7 +310,7 @@ Partial Class ReportsMenu
         Me.Button4.Location = New System.Drawing.Point(0, 310)
         Me.Button4.Margin = New System.Windows.Forms.Padding(4)
         Me.Button4.Name = "Button4"
-        Me.Button4.Size = New System.Drawing.Size(275, 62)
+        Me.Button4.Size = New System.Drawing.Size(254, 62)
         Me.Button4.TabIndex = 5
         Me.Button4.Text = "Comp By Date Range"
         Me.Button4.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -328,7 +330,7 @@ Partial Class ReportsMenu
         Me.Button3.Location = New System.Drawing.Point(0, 248)
         Me.Button3.Margin = New System.Windows.Forms.Padding(4)
         Me.Button3.Name = "Button3"
-        Me.Button3.Size = New System.Drawing.Size(275, 62)
+        Me.Button3.Size = New System.Drawing.Size(254, 62)
         Me.Button3.TabIndex = 4
         Me.Button3.Text = "Client Billings Re-Cap"
         Me.Button3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -348,7 +350,7 @@ Partial Class ReportsMenu
         Me.Button1.Location = New System.Drawing.Point(0, 186)
         Me.Button1.Margin = New System.Windows.Forms.Padding(4)
         Me.Button1.Name = "Button1"
-        Me.Button1.Size = New System.Drawing.Size(275, 62)
+        Me.Button1.Size = New System.Drawing.Size(254, 62)
         Me.Button1.TabIndex = 3
         Me.Button1.Text = "Cats Employee"
         Me.Button1.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -368,7 +370,7 @@ Partial Class ReportsMenu
         Me.btnClientBilling.Location = New System.Drawing.Point(0, 124)
         Me.btnClientBilling.Margin = New System.Windows.Forms.Padding(4)
         Me.btnClientBilling.Name = "btnClientBilling"
-        Me.btnClientBilling.Size = New System.Drawing.Size(275, 62)
+        Me.btnClientBilling.Size = New System.Drawing.Size(254, 62)
         Me.btnClientBilling.TabIndex = 2
         Me.btnClientBilling.Text = "Client Billings"
         Me.btnClientBilling.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -388,7 +390,7 @@ Partial Class ReportsMenu
         Me.btnActAverage.Location = New System.Drawing.Point(0, 62)
         Me.btnActAverage.Margin = New System.Windows.Forms.Padding(4)
         Me.btnActAverage.Name = "btnActAverage"
-        Me.btnActAverage.Size = New System.Drawing.Size(275, 62)
+        Me.btnActAverage.Size = New System.Drawing.Size(254, 62)
         Me.btnActAverage.TabIndex = 1
         Me.btnActAverage.Text = "Active Average"
         Me.btnActAverage.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -408,7 +410,7 @@ Partial Class ReportsMenu
         Me.btnTimeSheet.Location = New System.Drawing.Point(0, 0)
         Me.btnTimeSheet.Margin = New System.Windows.Forms.Padding(4)
         Me.btnTimeSheet.Name = "btnTimeSheet"
-        Me.btnTimeSheet.Size = New System.Drawing.Size(275, 62)
+        Me.btnTimeSheet.Size = New System.Drawing.Size(254, 62)
         Me.btnTimeSheet.TabIndex = 0
         Me.btnTimeSheet.Text = "Time Sheets"
         Me.btnTimeSheet.TextAlign = System.Drawing.ContentAlignment.MiddleRight
@@ -914,6 +916,25 @@ Partial Class ReportsMenu
         Me.Panel1.Size = New System.Drawing.Size(299, 716)
         Me.Panel1.TabIndex = 4
         '
+        'Button40
+        '
+        Me.Button40.FlatAppearance.BorderSize = 0
+        Me.Button40.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(81, Byte), Integer), CType(CType(93, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Button40.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button40.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button40.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Button40.Image = Global.AVT_TRAKING.My.Resources.Resources.billing
+        Me.Button40.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button40.Location = New System.Drawing.Point(0, 676)
+        Me.Button40.Margin = New System.Windows.Forms.Padding(4)
+        Me.Button40.Name = "Button40"
+        Me.Button40.Size = New System.Drawing.Size(267, 59)
+        Me.Button40.TabIndex = 22
+        Me.Button40.Text = "Taxes Cost"
+        Me.Button40.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.Button40.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
+        Me.Button40.UseVisualStyleBackColor = True
+        '
         'Button38
         '
         Me.Button38.FlatAppearance.BorderSize = 0
@@ -1123,24 +1144,25 @@ Partial Class ReportsMenu
         Me.Button5.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
         Me.Button5.UseVisualStyleBackColor = True
         '
-        'Button40
+        'Button41
         '
-        Me.Button40.FlatAppearance.BorderSize = 0
-        Me.Button40.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(81, Byte), Integer), CType(CType(93, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.Button40.FlatStyle = System.Windows.Forms.FlatStyle.Flat
-        Me.Button40.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button40.ForeColor = System.Drawing.SystemColors.ControlLightLight
-        Me.Button40.Image = Global.AVT_TRAKING.My.Resources.Resources.billing
-        Me.Button40.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.Button40.Location = New System.Drawing.Point(0, 676)
-        Me.Button40.Margin = New System.Windows.Forms.Padding(4)
-        Me.Button40.Name = "Button40"
-        Me.Button40.Size = New System.Drawing.Size(267, 59)
-        Me.Button40.TabIndex = 22
-        Me.Button40.Text = "Taxes Cost"
-        Me.Button40.TextAlign = System.Drawing.ContentAlignment.MiddleRight
-        Me.Button40.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
-        Me.Button40.UseVisualStyleBackColor = True
+        Me.Button41.Dock = System.Windows.Forms.DockStyle.Top
+        Me.Button41.FlatAppearance.BorderSize = 0
+        Me.Button41.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(CType(CType(81, Byte), Integer), CType(CType(93, Byte), Integer), CType(CType(102, Byte), Integer))
+        Me.Button41.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.Button41.Font = New System.Drawing.Font("Verdana", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Button41.ForeColor = System.Drawing.SystemColors.ControlLightLight
+        Me.Button41.Image = Global.AVT_TRAKING.My.Resources.Resources.excel
+        Me.Button41.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
+        Me.Button41.Location = New System.Drawing.Point(0, 682)
+        Me.Button41.Margin = New System.Windows.Forms.Padding(4)
+        Me.Button41.Name = "Button41"
+        Me.Button41.Size = New System.Drawing.Size(254, 62)
+        Me.Button41.TabIndex = 11
+        Me.Button41.Text = "Hours Employee Excel"
+        Me.Button41.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.Button41.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText
+        Me.Button41.UseVisualStyleBackColor = True
         '
         'ReportsMenu
         '
@@ -1226,4 +1248,5 @@ Partial Class ReportsMenu
     Friend WithEvents Button38 As Button
     Friend WithEvents Button39 As Button
     Friend WithEvents Button40 As Button
+    Friend WithEvents Button41 As Button
 End Class

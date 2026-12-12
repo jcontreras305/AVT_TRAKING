@@ -390,4 +390,8 @@ Public Class ReportsMenu
         Dim tse As New ReportTaxesCost
         tse.ShowDialog()
     End Sub
+
+    Private Sub Button41_Click(sender As Object, e As EventArgs) Handles Button41.Click
+
+    End Sub
 End Class
