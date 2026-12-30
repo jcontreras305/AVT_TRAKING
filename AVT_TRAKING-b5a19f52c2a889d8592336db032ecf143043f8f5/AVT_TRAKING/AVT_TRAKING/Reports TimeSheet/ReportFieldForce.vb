@@ -26,7 +26,7 @@ Public Class ReportFieldForce
     <DllImport("user32.DLL", EntryPoint:="SendMessage")>
     Private Shared Sub SendMessage(hWnd As IntPtr, wMsg As Integer, wParam As Integer, lParam As Integer)
     End Sub
-    Private Sub Panel1_MouseMove(sender As Object, e As MouseEventArgs) Handles Panel1.MouseMove
+    Private Sub Panel1_MouseMove(sender As Object, e As MouseEventArgs) Handles TitleBar.MouseMove
         ReleaseCapture()
         SendMessage(Me.Handle, &H112&, &HF012&, 0)
     End Sub
@@ -197,7 +197,7 @@ select
 	em.numberEmploye as 'Brock ID',
 	wc.CostCode as 'Cost Code',
 	wc.CustomerPositionID as 'Customer Position ID',
-	wc.CustomerJobPositionDescription as 'Customer Job Position Description',
+	wc.CustomerJobPositionDescript  ion as 'Customer Job Position Description',
 	wc.CBSFullNumber as 'CBS Full Number',
 	IIF (SUM (hw.hoursST) OVER(PARTITION BY SUBSTRING(CAST(jb.[postingProject] AS varchar),1,IIF(LEN(CAST(jb.[postingProject] AS VARCHAR))<=10,LEN(CAST(jb.[postingProject] AS VARCHAR)),10) ) , po.IdPO , wo.idWO , tk.task, CONVERT(varchar, hw.dateWorked,101),hw.schedule,em.numberEmploye,wc.CBSFullNumber)=0, '0' ,CONCAT('',SUM (hw.hoursST) OVER(PARTITION BY SUBSTRING(CAST(jb.[postingProject] AS varchar),1,IIF(LEN(CAST(jb.[postingProject] AS VARCHAR))<=10,LEN(CAST(jb.[postingProject] AS VARCHAR)),10) ) , po.IdPO , wo.idWO , tk.task, CONVERT(varchar, hw.dateWorked,101),hw.schedule,em.numberEmploye,wc.CBSFullNumber)  ))  as 'Allocation ST',
 	IIF (SUM (hw.hoursOT) OVER(PARTITION BY SUBSTRING(CAST(jb.[postingProject] AS varchar),1,IIF(LEN(CAST(jb.[postingProject] AS VARCHAR))<=10,LEN(CAST(jb.[postingProject] AS VARCHAR)),10) ) , po.IdPO , wo.idWO , tk.task, CONVERT(varchar, hw.dateWorked,101),hw.schedule,em.numberEmploye,wc.CBSFullNumber)=0, '0' ,CONCAT('',SUM (hw.hoursOT) OVER(PARTITION BY SUBSTRING(CAST(jb.[postingProject] AS varchar),1,IIF(LEN(CAST(jb.[postingProject] AS VARCHAR))<=10,LEN(CAST(jb.[postingProject] AS VARCHAR)),10) ) , po.IdPO , wo.idWO , tk.task, CONVERT(varchar, hw.dateWorked,101),hw.schedule,em.numberEmploye,wc.CBSFullNumber)  ))  as 'Allocation OT',
@@ -313,6 +313,7 @@ where exu.dateExpense between @startDate and @endDate
 	 
 )as T1
 order by [TS Gruping],[IsSubsistence] asc", conn)
+            cmd.CommandTimeout = 320
             If cmd.ExecuteNonQuery Then
                 Dim da As New SqlDataAdapter(cmd)
                 Dim dt As New DataTable

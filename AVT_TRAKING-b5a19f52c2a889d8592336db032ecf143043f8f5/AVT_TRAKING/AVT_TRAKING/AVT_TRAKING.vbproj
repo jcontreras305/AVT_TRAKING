@@ -30,10 +30,10 @@
     <ApplicationIcon>main.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>48FB024E68451C719D3AF540C40AFE567DDC2C0C</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>0E8A6BD9022B2AF297AC4AAB62930B9FB92E70D3</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>AVT_TRAKING_2_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>AVT_TRAKING_3_TemporaryKey.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -649,6 +649,12 @@
       <DependentUpon>EmployeePeerDiemSheets.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="Reports TimeSheet\EmployeePivotExcel.Designer.vb">
+      <DependentUpon>EmployeePivotExcel.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Reports TimeSheet\EmployeePivotExcel.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Reports TimeSheet\EmployeesTime.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -666,12 +672,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>EquipmentDailyTimeSheet.rpt</DependentUpon>
       <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reports TimeSheet\ExcelTimeSheetDescription.Designer.vb">
-      <DependentUpon>ExcelTimeSheetDescription.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Reports TimeSheet\ExcelTimeSheetDescription.vb">
-      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Reports TimeSheet\HoursPerWeek.vb">
       <AutoGen>True</AutoGen>
@@ -966,6 +966,12 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>RFIReportSCF.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="RerportsScaffold\MaterialUtilization.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MaterialUtilization.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="RerportsScaffold\ScaffoldActive.Designer.vb">
@@ -1339,6 +1345,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EmployeePeerDiemSheets.vb</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports TimeSheet\EmployeePivotExcel.resx">
+      <DependentUpon>EmployeePivotExcel.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports TimeSheet\EmployeesTime.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EmployeesTime.vb</LastGenOutput>
@@ -1349,9 +1358,6 @@
     <EmbeddedResource Include="Reports TimeSheet\EquipmentDailyTimeSheet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>EquipmentDailyTimeSheet.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports TimeSheet\ExcelTimeSheetDescription.resx">
-      <DependentUpon>ExcelTimeSheetDescription.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports TimeSheet\HoursPerWeek.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
@@ -1521,6 +1527,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RFIReportSCF.vb</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="RerportsScaffold\MaterialUtilization.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>MaterialUtilization.vb</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="RerportsScaffold\ScaffoldActive.resx">
       <DependentUpon>ScaffoldActive.vb</DependentUpon>
     </EmbeddedResource>
@@ -1606,6 +1616,7 @@
     <EmbeddedResource Include="Documents\ExcelDoc\TablesToPBI.xlsx" />
     <None Include="AVT_TRAKING_1_TemporaryKey.pfx" />
     <None Include="AVT_TRAKING_2_TemporaryKey.pfx" />
+    <None Include="AVT_TRAKING_3_TemporaryKey.pfx" />
     <None Include="AVT_TRAKING_TemporaryKey.pfx" />
     <None Include="Documents\ExcelDoc\Factors.xlsx" />
     <None Include="Documents\ExcelDoc\Incoming.xlsx" />

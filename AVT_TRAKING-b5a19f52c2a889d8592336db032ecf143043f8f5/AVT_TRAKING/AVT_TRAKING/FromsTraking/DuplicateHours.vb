@@ -2,7 +2,7 @@
 Imports System.Runtime.InteropServices
 Public Class DuplicateHours
     Dim mtdMHPW As New MetodosHoursPeerWeek
-    Public idEmpleado As String
+    Public idEmpleado As String = "00B63379-1917-4897-B01A-C9731F964DF7"
     Public tblRecordsCopy As DataTable
     Dim con As New ConnectioDB
     Private Sub btnSalir_Click(sender As Object, e As EventArgs) Handles btnSalir.Click
@@ -94,5 +94,9 @@ Public Class DuplicateHours
         Else
             MessageBox.Show("Please select the Employee to paste the records.", "Important", MessageBoxButtons.OK, MessageBoxIcon.Information)
         End If
+    End Sub
+
+    Private Sub txtAsk_TextChanged(sender As Object, e As EventArgs) Handles txtAsk.TextChanged
+        mtdMHPW.selectEmpleadosWithout(tblEmpleados, idEmpleado, txtAsk.Text, True)
     End Sub
 End Class

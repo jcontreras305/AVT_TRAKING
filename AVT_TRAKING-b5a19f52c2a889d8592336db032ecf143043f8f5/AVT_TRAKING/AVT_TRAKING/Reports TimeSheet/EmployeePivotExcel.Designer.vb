@@ -1,5 +1,5 @@
 ﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
-Partial Class ExcelTimeSheetDescription
+Partial Class EmployeePivotExcel
     Inherits System.Windows.Forms.Form
 
     'Form overrides dispose to clean up the component list.
@@ -25,7 +25,7 @@ Partial Class ExcelTimeSheetDescription
         Me.TableLayoutPanel1 = New System.Windows.Forms.TableLayoutPanel()
         Me.Panel3 = New System.Windows.Forms.Panel()
         Me.TableLayoutPanel2 = New System.Windows.Forms.TableLayoutPanel()
-        Me.tblFieldForce = New System.Windows.Forms.DataGridView()
+        Me.tblEmpPivotTable = New System.Windows.Forms.DataGridView()
         Me.Panel4 = New System.Windows.Forms.Panel()
         Me.lblMesage = New System.Windows.Forms.Label()
         Me.Panel2 = New System.Windows.Forms.Panel()
@@ -51,7 +51,7 @@ Partial Class ExcelTimeSheetDescription
         Me.TableLayoutPanel1.SuspendLayout()
         Me.Panel3.SuspendLayout()
         Me.TableLayoutPanel2.SuspendLayout()
-        CType(Me.tblFieldForce, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.tblEmpPivotTable, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel4.SuspendLayout()
         Me.Panel2.SuspendLayout()
         CType(Me.PictureBox4, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -78,7 +78,7 @@ Partial Class ExcelTimeSheetDescription
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 49.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 86.0!))
         Me.TableLayoutPanel1.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.TableLayoutPanel1.Size = New System.Drawing.Size(1057, 450)
+        Me.TableLayoutPanel1.Size = New System.Drawing.Size(1021, 499)
         Me.TableLayoutPanel1.TabIndex = 4
         '
         'Panel3
@@ -88,14 +88,14 @@ Partial Class ExcelTimeSheetDescription
         Me.Panel3.Location = New System.Drawing.Point(4, 139)
         Me.Panel3.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel3.Name = "Panel3"
-        Me.Panel3.Size = New System.Drawing.Size(1049, 307)
+        Me.Panel3.Size = New System.Drawing.Size(1013, 356)
         Me.Panel3.TabIndex = 2
         '
         'TableLayoutPanel2
         '
         Me.TableLayoutPanel2.ColumnCount = 1
         Me.TableLayoutPanel2.ColumnStyles.Add(New System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.TableLayoutPanel2.Controls.Add(Me.tblFieldForce, 0, 0)
+        Me.TableLayoutPanel2.Controls.Add(Me.tblEmpPivotTable, 0, 0)
         Me.TableLayoutPanel2.Controls.Add(Me.Panel4, 0, 1)
         Me.TableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill
         Me.TableLayoutPanel2.Location = New System.Drawing.Point(0, 0)
@@ -104,29 +104,29 @@ Partial Class ExcelTimeSheetDescription
         Me.TableLayoutPanel2.RowCount = 2
         Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
         Me.TableLayoutPanel2.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 37.0!))
-        Me.TableLayoutPanel2.Size = New System.Drawing.Size(1049, 307)
+        Me.TableLayoutPanel2.Size = New System.Drawing.Size(1013, 356)
         Me.TableLayoutPanel2.TabIndex = 0
         '
-        'tblFieldForce
+        'tblEmpPivotTable
         '
-        Me.tblFieldForce.AllowUserToAddRows = False
-        Me.tblFieldForce.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.tblFieldForce.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.tblFieldForce.Location = New System.Drawing.Point(4, 4)
-        Me.tblFieldForce.Margin = New System.Windows.Forms.Padding(4)
-        Me.tblFieldForce.Name = "tblFieldForce"
-        Me.tblFieldForce.RowHeadersWidth = 51
-        Me.tblFieldForce.Size = New System.Drawing.Size(1041, 262)
-        Me.tblFieldForce.TabIndex = 0
+        Me.tblEmpPivotTable.AllowUserToAddRows = False
+        Me.tblEmpPivotTable.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.tblEmpPivotTable.Dock = System.Windows.Forms.DockStyle.Fill
+        Me.tblEmpPivotTable.Location = New System.Drawing.Point(4, 4)
+        Me.tblEmpPivotTable.Margin = New System.Windows.Forms.Padding(4)
+        Me.tblEmpPivotTable.Name = "tblEmpPivotTable"
+        Me.tblEmpPivotTable.RowHeadersWidth = 51
+        Me.tblEmpPivotTable.Size = New System.Drawing.Size(1005, 311)
+        Me.tblEmpPivotTable.TabIndex = 0
         '
         'Panel4
         '
         Me.Panel4.Controls.Add(Me.lblMesage)
         Me.Panel4.Dock = System.Windows.Forms.DockStyle.Fill
-        Me.Panel4.Location = New System.Drawing.Point(4, 274)
+        Me.Panel4.Location = New System.Drawing.Point(4, 323)
         Me.Panel4.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel4.Name = "Panel4"
-        Me.Panel4.Size = New System.Drawing.Size(1041, 29)
+        Me.Panel4.Size = New System.Drawing.Size(1005, 29)
         Me.Panel4.TabIndex = 1
         '
         'lblMesage
@@ -159,7 +159,7 @@ Partial Class ExcelTimeSheetDescription
         Me.Panel2.Location = New System.Drawing.Point(4, 53)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel2.Name = "Panel2"
-        Me.Panel2.Size = New System.Drawing.Size(1049, 78)
+        Me.Panel2.Size = New System.Drawing.Size(1013, 78)
         Me.Panel2.TabIndex = 1
         '
         'btnExcelReport
@@ -303,7 +303,7 @@ Partial Class ExcelTimeSheetDescription
         '
         Me.PictureBox4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.PictureBox4.Image = Global.AVT_TRAKING.My.Resources.Resources._exit
-        Me.PictureBox4.Location = New System.Drawing.Point(995, 4)
+        Me.PictureBox4.Location = New System.Drawing.Point(959, 4)
         Me.PictureBox4.Margin = New System.Windows.Forms.Padding(4)
         Me.PictureBox4.Name = "PictureBox4"
         Me.PictureBox4.Size = New System.Drawing.Size(49, 36)
@@ -318,7 +318,7 @@ Partial Class ExcelTimeSheetDescription
         Me.Panel1.Location = New System.Drawing.Point(4, 4)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel1.Name = "Panel1"
-        Me.Panel1.Size = New System.Drawing.Size(1049, 41)
+        Me.Panel1.Size = New System.Drawing.Size(1013, 41)
         Me.Panel1.TabIndex = 0
         '
         'TitleBar
@@ -333,7 +333,7 @@ Partial Class ExcelTimeSheetDescription
         Me.TitleBar.Location = New System.Drawing.Point(0, 0)
         Me.TitleBar.Margin = New System.Windows.Forms.Padding(4)
         Me.TitleBar.Name = "TitleBar"
-        Me.TitleBar.Size = New System.Drawing.Size(1049, 41)
+        Me.TitleBar.Size = New System.Drawing.Size(1013, 41)
         Me.TitleBar.TabIndex = 1
         '
         'Label3
@@ -344,9 +344,9 @@ Partial Class ExcelTimeSheetDescription
         Me.Label3.Location = New System.Drawing.Point(53, 7)
         Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(277, 25)
+        Me.Label3.Size = New System.Drawing.Size(415, 25)
         Me.Label3.TabIndex = 11
-        Me.Label3.Text = "Field Force Informaiton"
+        Me.Label3.Text = "Report Excel Employees Pivot Table"
         '
         'PictureBox1
         '
@@ -362,7 +362,7 @@ Partial Class ExcelTimeSheetDescription
         '
         Me.btnMinimize.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnMinimize.Image = Global.AVT_TRAKING.My.Resources.Resources.minimize2
-        Me.btnMinimize.Location = New System.Drawing.Point(962, 5)
+        Me.btnMinimize.Location = New System.Drawing.Point(926, 5)
         Me.btnMinimize.Margin = New System.Windows.Forms.Padding(4)
         Me.btnMinimize.Name = "btnMinimize"
         Me.btnMinimize.Size = New System.Drawing.Size(36, 36)
@@ -373,7 +373,7 @@ Partial Class ExcelTimeSheetDescription
         '
         Me.btnRestore.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnRestore.Image = Global.AVT_TRAKING.My.Resources.Resources.restore2
-        Me.btnRestore.Location = New System.Drawing.Point(1003, 2)
+        Me.btnRestore.Location = New System.Drawing.Point(967, 2)
         Me.btnRestore.Margin = New System.Windows.Forms.Padding(4)
         Me.btnRestore.Name = "btnRestore"
         Me.btnRestore.Size = New System.Drawing.Size(41, 36)
@@ -384,26 +384,27 @@ Partial Class ExcelTimeSheetDescription
         '
         Me.btnMaximize.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnMaximize.Image = Global.AVT_TRAKING.My.Resources.Resources.maximize2
-        Me.btnMaximize.Location = New System.Drawing.Point(1003, 2)
+        Me.btnMaximize.Location = New System.Drawing.Point(967, 2)
         Me.btnMaximize.Margin = New System.Windows.Forms.Padding(4)
         Me.btnMaximize.Name = "btnMaximize"
         Me.btnMaximize.Size = New System.Drawing.Size(41, 36)
         Me.btnMaximize.TabIndex = 7
         Me.btnMaximize.TabStop = False
         '
-        'ExcelTimeSheetDescription
+        'EmployeePivotExcel
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.BackColor = System.Drawing.Color.FromArgb(CType(CType(83, Byte), Integer), CType(CType(93, Byte), Integer), CType(CType(102, Byte), Integer))
-        Me.ClientSize = New System.Drawing.Size(1057, 450)
+        Me.ClientSize = New System.Drawing.Size(1021, 499)
         Me.Controls.Add(Me.TableLayoutPanel1)
-        Me.Name = "ExcelTimeSheetDescription"
-        Me.Text = "ExcelTimeSheetDescription"
+        Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
+        Me.Name = "EmployeePivotExcel"
+        Me.Text = "EmployeePivotExcel"
         Me.TableLayoutPanel1.ResumeLayout(False)
         Me.Panel3.ResumeLayout(False)
         Me.TableLayoutPanel2.ResumeLayout(False)
-        CType(Me.tblFieldForce, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.tblEmpPivotTable, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel4.ResumeLayout(False)
         Me.Panel4.PerformLayout()
         Me.Panel2.ResumeLayout(False)
@@ -423,7 +424,7 @@ Partial Class ExcelTimeSheetDescription
     Friend WithEvents TableLayoutPanel1 As TableLayoutPanel
     Friend WithEvents Panel3 As Panel
     Friend WithEvents TableLayoutPanel2 As TableLayoutPanel
-    Friend WithEvents tblFieldForce As DataGridView
+    Friend WithEvents tblEmpPivotTable As DataGridView
     Friend WithEvents Panel4 As Panel
     Friend WithEvents lblMesage As Label
     Friend WithEvents Panel2 As Panel

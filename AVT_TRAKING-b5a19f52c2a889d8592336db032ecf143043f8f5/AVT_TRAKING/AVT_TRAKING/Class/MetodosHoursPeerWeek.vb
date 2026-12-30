@@ -1445,10 +1445,13 @@ WITH(
 
     '##################################### METODOS PARA DUPLICAR RECORDS ###################################################################
 
-    Public Function selectEmpleadosWithout(ByVal tbl As DataGridView, ByVal idEmpleado As String) As Boolean
+    Public Function selectEmpleadosWithout(ByVal tbl As DataGridView, ByVal notIdEmployee As String, Optional Empleado As String = "", Optional findNameTo As Boolean = False) As Boolean
         Try
             conectar()
-            Dim cmd As New SqlCommand("select idEmployee ,numberEmploye as 'Employee No', CONCAT (lastName, ' ',firstName,' ',middleName) as 'Name' from employees where idEmployee <> '" + idEmpleado + "'", conn)
+            Dim cmd As New SqlCommand("select idEmployee ,numberEmploye as 'Employee No', CONCAT (lastName, ' ',firstName,' ',middleName) as 'Name' 
+from employees where  (not idEmployee = '" + notIdEmployee + "')   
+and (CONCAT (lastName, ' ',firstName,' ',middleName) like '%" + If(findNameTo,Empleado,"" ) + "%'
+or numberEmploye like '%" + If(findNameTo, Empleado, "") + "%')", conn)
             tbl.Rows.Clear()
             Dim dr = cmd.ExecuteReader()
             While dr.Read()

@@ -392,6 +392,7 @@ Public Class ReportsMenu
     End Sub
 
     Private Sub Button41_Click(sender As Object, e As EventArgs) Handles Button41.Click
-
+        Dim empe As New EmployeePivotExcel
+        empe.ShowDialog()
     End Sub
 End Class
