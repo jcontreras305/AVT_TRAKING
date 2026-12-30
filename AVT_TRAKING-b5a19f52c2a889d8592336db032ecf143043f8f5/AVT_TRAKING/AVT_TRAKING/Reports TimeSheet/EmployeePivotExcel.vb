@@ -327,7 +327,7 @@ Public Class mtdEmpPivotExcel
             conectar()
             Dim cmd As New SqlCommand("declare @initialDate as date = '" + validaFechaParaSQl(StartDate) + "'
 declare @endDate as date = '" + validaFechaParaSQl(endDate) + "'
-declare @jobNo as bigint = " + jobNo + "
+declare @jobNo as bigint = " + If(jobNo = "", "0", jobNo) + "
 declare @idClient as int = " + clientNum + "
 SELECT
     JobNo AS [Client ID],
